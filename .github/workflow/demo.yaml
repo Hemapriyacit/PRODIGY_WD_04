@@ -1,0 +1,65 @@
+name : Basic Linux Demo Action
+ 
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+ 
+jobs:
+    linux_actions:
+        runs-on: ubuntu-latest
+        steps:
+            # - name: Checkout Repository
+            #   uses: actions/checkout@v3
+           
+            # - name: Run a one-line script
+            #   run: echo "Hello, World!"
+           
+            # - name: Show current working directory
+            #   run: pwd
+ 
+            # - name: List files in the current directory
+            #   run: ls -ll
+ 
+            # - name: create a new directory
+            #   run: mkdir my_new_directory
+ 
+            # - name : create a text file in the output directory
+            #   run: echo "This is a sample text file." > my_new_directory/sample.txt
+ 
+            # - name : Display the contents of the text file
+            #   run: cat my_new_directory/sample.txt
+           
+            # - name : list files in the new directory
+            #   run: ls -la my_new_directory
+ 
+            # - name : Display multiple messages
+            #   run: |
+            #     echo "Start writing multiple lines"
+            #     echo "Repository: ${{ github.repository }}"
+            #     echo "Branch: ${{ github.ref }}"
+            #     echo "Commit SHA: ${{ github.sha }}"
+            #     echo "Triggered by: ${{ github.actor }}"
+           
+            # - name: Display disk information
+            #   run: df -h
+           
+            # - name: System information
+            #   run: uname -a
+ 
+            - name: Final message
+              run: echo "Demo workflow completed successfully!"
+            - name: download git repo code
+              run: git clone https://github.com/Hemapriyacit/PRODIGY_WD_04.git
+ 
+            - name: download dummy repo code
+              run: git clone https://github.com/Hemapriyacit/git-learning.git
+ 
+            - name: install java 21 and display version
+              run: |
+                sudo apt-get update
+                sudo apt-get install -y openjdk-21-jdk
+                java -version
+ 
+ 
